@@ -264,3 +264,7 @@ Publier une version :
    vX.Y.Z --title vX.Y.Z --notes-file notes.md` ;
 4. chaque cours monte l'épingle de `site/socle/`, une PR par cours, avec les changements de
    comportement de la section.
+
+## Licence
+
+[MIT](LICENSE).
