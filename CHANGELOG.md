@@ -8,6 +8,10 @@ Un cours **épingle une version** de ce dépôt (sous-module `site/socle/`).
 
 ## Non publié
 
+### Ajouté
+
+- **Licence** : MIT ([`LICENSE`](LICENSE)).
+
 ---
 
 ## v0.5.0 — 2026-10-28
