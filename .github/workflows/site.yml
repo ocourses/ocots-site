@@ -2,7 +2,7 @@ name: Site (workflow réutilisable)
 
 # Tests puis publication d'un site de cours sur GitHub Pages. Appelé par le dépôt
 # étudiant de chaque cours (voir modeles/site.yml), épinglé par tag :
-#   uses: ocourses/ocots-site/.github/workflows/site.yml@vX.Y.Z
+#   uses: ocourses/site-kit/.github/workflows/site.yml@vX.Y.Z
 # Le dépôt appelant accorde `pages: write` et `id-token: write` ; réglage unique :
 # Settings → Pages → Source : GitHub Actions.
 

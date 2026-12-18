@@ -2,7 +2,7 @@
 # Modèle à copier dans le dépôt étudiant : .github/workflows/site.yml
 # (publié depuis le dépôt enseignant : etudiant/.github/workflows/site.yml).
 # Réglage unique : Settings → Pages → Source : GitHub Actions.
-# Remplacer vX.Y.Z par la version d'ocots-site épinglée par le cours.
+# Remplacer vX.Y.Z par la version de site-kit épinglée par le cours.
 
 name: Site
 
@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   site:
-    uses: ocourses/ocots-site/.github/workflows/site.yml@vX.Y.Z
+    uses: ocourses/site-kit/.github/workflows/site.yml@vX.Y.Z
     permissions:
       contents: read
       pages: write

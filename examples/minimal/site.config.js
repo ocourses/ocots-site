@@ -8,9 +8,9 @@ import { GLOSSAIRE } from './js/illustrations/glossaire.js';
 export default {
   id: 'cours-minimal',
   titre: 'Cours minimal',
-  sousTitre: 'Exemple du socle ocots-site — deux illustrations',
+  sousTitre: 'Exemple du socle site-kit — deux illustrations',
   intro: ['Un cours réduit à deux illustrations, pour éprouver le socle : une droite $y = a x$ et une somme de Riemann.'],
-  depotIssues: 'ocourses/ocots-site',
+  depotIssues: 'ocourses/site-kit',
   themes,
   glossaire: GLOSSAIRE,
   charge: (id) => import(`./js/illustrations/${id}.js`),
