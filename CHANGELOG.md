@@ -10,6 +10,8 @@ Un cours **épingle une version** de ce dépôt (sous-module `site/socle/`).
 
 ### Modifié
 
+- **Publication d'une version** : fusionner la PR de version suffit ; le workflow `release.yml` appelle l'action commune `ocots/agent-rules/actions/release@v0.2.0`, qui pose le tag sur le commit de merge et crée la release. Les tests et la vérification de `package.json` passent avant. Plus de tag poussé à la main. La copie de `notes-de-version` est retirée : elle avait divergé des autres (elle prenait la section `v1.2.1-rc.1` pour `v1.2.1`).
+
 - **Nom** : le dépôt s'appelle désormais `ocourses/site-kit` (c'était `ocourses/ocots-site`), et le paquet npm `site-kit`. **Un cours doit changer son appel** `uses: ocourses/site-kit/.github/workflows/site.yml@vX.Y.Z` : un `uses:` ne suit pas un renommage (ocots/agent-rules#2). Les modèles (`modeles/`) nomment `site-kit` dans leurs commentaires : un cours qui passe à cette version recopie ses gabarits, comme à chaque changement de modèle.
 
 ### Ajouté
