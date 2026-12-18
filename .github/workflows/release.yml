@@ -1,14 +1,27 @@
 name: Release
 
-# Un tag vX.Y.Z poussé crée la release GitHub. Toute la CI doit être verte
-# avant gh release create : le workflow de tests est celui des PR.
+# Fusionner la PR qui transforme « ## Non publié » du CHANGELOG en
+# « ## vX.Y.Z — AAAA-MM-JJ » publie la version : l'action commune
+# ocots/agent-rules/actions/release pose le tag vX.Y.Z sur le commit de main qui a
+# ajouté cette section (le merge de la PR de version) et crée la release GitHub,
+# avec la section pour notes. Rien à faire sinon ; une relance après un échec fait
+# ce qui reste, jamais deux fois. Aucun tag à la main.
+#
+# Avant : toute la CI (le workflow des PR) est verte, et package.json, au commit
+# tagué, annonce la version.
 
 on:
   push:
-    tags: ["v*.*.*"]
+    branches: [main]
+    paths: [CHANGELOG.md]
+  workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   tests:
@@ -21,26 +34,13 @@ jobs:
   release:
     needs: tests
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Le tag porte sur main
-        run: |
-          git fetch origin main --quiet
-          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || {
-            echo "le tag n'est pas posé sur un commit de main"; exit 1; }
-      - uses: actions/setup-node@v4
+      - uses: ocots/agent-rules/actions/release@v0.2.0
         with:
-          node-version: 22
-      - name: Version de package.json = tag
-        run: |
-          paquet="v$(node -p "require('./package.json').version")"
-          test "$paquet" = "$GITHUB_REF_NAME" || {
-            echo "package.json annonce $paquet, le tag est $GITHUB_REF_NAME"; exit 1; }
-      - run: .github/scripts/notes-de-version "$GITHUB_REF_NAME" > notes.md
-      - run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md
-        env:
-          GH_TOKEN: ${{ github.token }}
+          verify: |
+            paquet="v$(git show "$TARGET:package.json" | node -p 'JSON.parse(require("fs").readFileSync(0)).version')"
+            test "$paquet" = "$TAG" || {
+              echo "package.json annonce $paquet, le CHANGELOG $TAG : le mettre à jour dans la PR de version" >&2; exit 1; }
