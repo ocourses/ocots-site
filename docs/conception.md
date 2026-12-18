@@ -5,7 +5,7 @@
 Suivi : ocourses/ocots-site#1 · Issue : ocourses/ocots-site#2
 
 Ce document fixe la forme de `site.config.js`, le contrat d'un module
-d'illustration et la frontière entre le socle (`ocots-site`) et un cours. Il
+d'illustration et la frontière entre le socle (`site-kit`) et un cours. Il
 précède toute extraction de code. Les décisions prises sont à la fin
 ([Décisions](#décisions)).
 
@@ -180,7 +180,7 @@ site/
   site.config.js
   css/cours.css       surcouche optionnelle
   js/illustrations/   modules du cours (+ catalogue.js, glossaire.js : données)
-  socle/              sous-module ocots-site (css, js communs, tests communs)
+  socle/              sous-module site-kit (css, js communs, tests communs)
   tests/              tests propres au cours
 ```
 

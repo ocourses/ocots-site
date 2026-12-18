@@ -1,12 +1,12 @@
 <!-- LTeX: language=fr-FR -->
 
-# `ocots-site` : socle commun des sites interactifs des cours
+# `site-kit` : socle commun des sites interactifs des cours
 
 Code, styles et gabarits partagés par les sites d'illustrations interactives des
 cours (`automatique`, `calcul-differentiel-edo`, `mesure-integration`). Un cours
 déclare ce qui le distingue dans `site.config.js` et étend le socle sans le forker.
 
-Suivi du chantier : [#1](https://github.com/ocourses/ocots-site/issues/1).
+Suivi du chantier : [#1](https://github.com/ocourses/site-kit/issues/1).
 Conception : [`docs/conception.md`](docs/conception.md).
 
 ## Intégrer le socle dans un cours
@@ -17,9 +17,9 @@ fichier changé dans les diffs du dépôt enseignant ; le sous-module n'y laisse
 qu'une ligne (le gitlink).
 
 ```bash
-git submodule add https://github.com/ocourses/ocots-site site/socle
+git submodule add https://github.com/ocourses/site-kit site/socle
 git -C site/socle checkout vX.Y.Z
-git add site/socle .gitmodules && git commit -m "feat(site): ajoute le socle ocots-site vX.Y.Z"
+git add site/socle .gitmodules && git commit -m "feat(site): ajoute le socle site-kit vX.Y.Z"
 ```
 
 - **URL en HTTPS**, pas en SSH (le dépôt est public) : une CI ou un clone sans

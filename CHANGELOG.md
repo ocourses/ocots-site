@@ -8,6 +8,10 @@ Un cours **épingle une version** de ce dépôt (sous-module `site/socle/`).
 
 ## Non publié
 
+### Modifié
+
+- **Nom** : le dépôt s'appelle désormais `ocourses/site-kit` (c'était `ocourses/ocots-site`), et le paquet npm `site-kit`. **Un cours doit changer son appel** `uses: ocourses/site-kit/.github/workflows/site.yml@vX.Y.Z` : un `uses:` ne suit pas un renommage (ocots/agent-rules#2). Les modèles (`modeles/`) nomment `site-kit` dans leurs commentaires : un cours qui passe à cette version recopie ses gabarits, comme à chaque changement de modèle.
+
 ### Ajouté
 
 - **Licence** : MIT ([`LICENSE`](LICENSE)).
