@@ -16,6 +16,12 @@ Un cours **épingle une version** de ce dépôt (sous-module `site/socle/`).
 
 - **Licence** : MIT ([`LICENSE`](LICENSE)).
 
+- **Tests de `scripts/captures.py` et `scripts/verifie-cours.py`** (`scripts/tests/`) : les pages à capturer, `comparer` avec un faux `compare` ; l'extraction des blocs propres au cours, la façade, et la vérification de bout en bout sur un cours écrit par le test.
+
+### Corrigé
+
+- **`scripts/captures.py`** : une entrée de catalogue écrite sur une ligne (`{ id: 'droite', …, disponible: true }`, le format du cours minimal) donnait l'identifiant du thème qui la contient ; `prendre` capturait des pages qui n'existent pas. Les catalogues sur plusieurs lignes des cours donnent les mêmes pages qu'avant.
+
 ---
 
 ## v0.5.0 — 2026-10-28
