@@ -33,13 +33,14 @@ TOLERANCE = 20   # pixels : l'anticrénelage d'un bord n'est pas un écart
 
 
 def disponibles(catalogue):
-    """Identifiants des entrées marquées `disponible: true`, dans l'ordre."""
+    """Identifiants des entrées marquées `disponible: true`, dans l'ordre. Une entrée
+    peut tenir sur une ligne (`{ id: 'x', …, disponible: true }`) ou sur plusieurs :
+    `disponible: true` revient au dernier `id:` lu avant lui."""
     ids, dernier = [], None
-    for ligne in catalogue.read_text().splitlines():
-        m = re.match(r"\s*id: '([^']+)'", ligne)
-        if m:
+    for m in re.finditer(r"\bid: '([^']+)'|disponible: true", catalogue.read_text()):
+        if m.group(1):
             dernier = m.group(1)
-        if re.search(r"disponible: true", ligne) and dernier:
+        elif dernier:
             ids.append(dernier)
     return ids
 
